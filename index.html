@@ -1,0 +1,200 @@
+><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Calculator</title>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6111224947916826"
+     crossorigin="anonymous"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Calculator Box */
+.calculator {
+    width: 320px;
+    background: #111;
+    border-radius: 20px;
+    box-shadow: 0 0 20px #00f0ff;
+    padding: 15px;
+}
+
+/* Title */
+.title {
+    text-align: center;
+    color: #00f0ff;
+    font-size: 20px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px #00f0ff;
+}
+
+/* Display */
+.display {
+    width: 100%;
+    height: 60px;
+    background: #000;
+    color: #00ffcc;
+    font-size: 24px;
+    border: none;
+    border-radius: 10px;
+    text-align: right;
+    padding: 10px;
+    box-shadow: inset 0 0 10px #00f0ff;
+}
+
+/* Buttons Grid */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+/* Button Style */
+button {
+    height: 50px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #111;
+    color: #fff;
+    box-shadow: 0 0 5px #00f0ff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #00f0ff;
+    color: #000;
+    box-shadow: 0 0 15px #00f0ff;
+}
+
+/* Special Buttons */
+.equal {
+    background: #00f0ff;
+    color: #000;
+    grid-column: span 2;
+}
+
+.clear {
+    background: red;
+    color: #fff;
+}
+
+/* History */
+.history {
+    margin-top: 10px;
+    max-height: 80px;
+    overflow-y: auto;
+    font-size: 12px;
+    color: #aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <div class="title">Smart Calculator</div>
+
+    <input type="text" id="display" class="display" disabled>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button onclick="deleteLast()">⌫</button>
+        <button onclick="append('%')">%</button>
+        <button onclick="append('/')">÷</button>
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+        <button onclick="append('*')">×</button>
+
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+        <button onclick="append('-')">−</button>
+
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+        <button onclick="append('+')">+</button>
+
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button>
+        <button onclick="square()">x²</button>
+        <button onclick="sqrt()">√</button>
+
+        <button onclick="append('(')">(</button>
+        <button onclick="append(')')">)</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+    <div class="history" id="history"></div>
+</div>
+
+<script>
+let display = document.getElementById("display");
+let historyDiv = document.getElementById("history");
+
+/* Add value */
+function append(value) {
+    display.value += value;
+}
+
+/* Clear */
+function clearDisplay() {
+    display.value = "";
+}
+
+/* Delete last */
+function deleteLast() {
+    display.value = display.value.slice(0, -1);
+}
+
+/* Square */
+function square() {
+    display.value = Math.pow(display.value, 2);
+}
+
+/* Square root */
+function sqrt() {
+    display.value = Math.sqrt(display.value);
+}
+
+/* Calculate */
+function calculate() {
+    try {
+        let result = eval(display.value);
+        addHistory(display.value + " = " + result);
+        display.value = result;
+    } catch {
+        display.value = "Error";
+    }
+}
+
+/* History */
+function addHistory(text) {
+    let p = document.createElement("div");
+    p.textContent = text;
+    historyDiv.prepend(p);
+}
+
+/* Copy result on double click */
+display.addEventListener("dblclick", () => {
+    navigator.clipboard.writeText(display.value);
+    alert("Copied!");
+});
+</script>
+
+</body>
+</html>
